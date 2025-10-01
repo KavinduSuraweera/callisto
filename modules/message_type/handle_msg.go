@@ -1,8 +1,8 @@
 package message_type
 
 import (
-	utils "github.com/forbole/callisto/v4/modules/utils"
-	msgtypes "github.com/forbole/callisto/v4/types"
+	utils "github.com/forbole/bdjuno/v4/modules/utils"
+	msgtypes "github.com/forbole/bdjuno/v4/types"
 
 	"github.com/forbole/juno/v6/types"
 )

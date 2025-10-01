@@ -8,8 +8,8 @@ import (
 	"github.com/rs/zerolog/log"
 	"google.golang.org/grpc/codes"
 
-	"github.com/forbole/callisto/v4/types"
-	"github.com/forbole/callisto/v4/utils"
+	"github.com/forbole/bdjuno/v4/types"
+	"github.com/forbole/bdjuno/v4/utils"
 
 	sdk "github.com/cosmos/cosmos-sdk/types"
 	distrtypes "github.com/cosmos/cosmos-sdk/x/distribution/types"
@@ -18,7 +18,7 @@ import (
 
 	juno "github.com/forbole/juno/v6/types"
 
-	eventutils "github.com/forbole/callisto/v4/utils/events"
+	eventutils "github.com/forbole/bdjuno/v4/utils/events"
 )
 
 var msgFilter = map[string]bool{

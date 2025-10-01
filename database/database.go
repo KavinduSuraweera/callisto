@@ -19,6 +19,14 @@ type Db struct {
 	cdc  codec.Codec
 }
 
+// func (db *Db) SaveWasmCode(param any) error {
+// 	panic("unimplemented")
+// }
+
+// func (db *Db) SaveWasmParams(param any) any {
+// 	panic("unimplemented")
+// }
+
 // Builder allows to create a new Db instance implementing the db.Builder type
 func Builder(cdc codec.Codec) db.Builder {
 	return func(ctx *db.Context) (db.Database, error) {

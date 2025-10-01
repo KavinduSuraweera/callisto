@@ -7,14 +7,14 @@ import (
 	startcmd "github.com/forbole/juno/v6/cmd/start"
 	"github.com/forbole/juno/v6/modules/messages"
 
-	migratecmd "github.com/forbole/callisto/v4/cmd/migrate"
-	parsecmd "github.com/forbole/callisto/v4/cmd/parse"
-	"github.com/forbole/callisto/v4/utils"
+	migratecmd "github.com/forbole/bdjuno/v4/cmd/migrate"
+	parsecmd "github.com/forbole/bdjuno/v4/cmd/parse"
+	"github.com/forbole/bdjuno/v4/utils"
 
-	"github.com/forbole/callisto/v4/types/config"
+	"github.com/forbole/bdjuno/v4/types/config"
 
-	"github.com/forbole/callisto/v4/database"
-	"github.com/forbole/callisto/v4/modules"
+	"github.com/forbole/bdjuno/v4/database"
+	"github.com/forbole/bdjuno/v4/modules"
 )
 
 func main() {
@@ -22,6 +22,19 @@ func main() {
 		WithConfigCreator(config.Creator)
 
 	cdc := utils.GetCodec()
+	// parseCfg := parsetypes.NewConfig().
+	// 	WithDBBuilder(database.Builder(cdc)).
+	// 	WithRegistrar(modules.NewRegistrar(getAddressesParser(), cdc))
+
+	// reg := modules.NewRegistrar(getAddressesParser(), cdc)
+
+	// Register modules you enabled in config.yaml (examples):
+	// reg.RegisterModule(bank.NewModule(...))
+	// reg.RegisterModule(staking.NewModule(...))
+	// ...
+	// Register CosmWasm:
+	// reg.RegisterModule(wasm.NewModule( /* pass what your wasm module needs */ ))
+
 	parseCfg := parsetypes.NewConfig().
 		WithDBBuilder(database.Builder(cdc)).
 		WithRegistrar(modules.NewRegistrar(getAddressesParser(), cdc))

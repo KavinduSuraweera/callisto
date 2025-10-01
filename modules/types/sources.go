@@ -20,25 +20,29 @@ import (
 
 	nodeconfig "github.com/forbole/juno/v6/node/config"
 
-	banksource "github.com/forbole/callisto/v4/modules/bank/source"
-	localbanksource "github.com/forbole/callisto/v4/modules/bank/source/local"
-	remotebanksource "github.com/forbole/callisto/v4/modules/bank/source/remote"
-	distrsource "github.com/forbole/callisto/v4/modules/distribution/source"
-	localdistrsource "github.com/forbole/callisto/v4/modules/distribution/source/local"
-	remotedistrsource "github.com/forbole/callisto/v4/modules/distribution/source/remote"
-	govsource "github.com/forbole/callisto/v4/modules/gov/source"
-	localgovsource "github.com/forbole/callisto/v4/modules/gov/source/local"
-	remotegovsource "github.com/forbole/callisto/v4/modules/gov/source/remote"
-	mintsource "github.com/forbole/callisto/v4/modules/mint/source"
-	localmintsource "github.com/forbole/callisto/v4/modules/mint/source/local"
-	remotemintsource "github.com/forbole/callisto/v4/modules/mint/source/remote"
-	slashingsource "github.com/forbole/callisto/v4/modules/slashing/source"
-	localslashingsource "github.com/forbole/callisto/v4/modules/slashing/source/local"
-	remoteslashingsource "github.com/forbole/callisto/v4/modules/slashing/source/remote"
-	stakingsource "github.com/forbole/callisto/v4/modules/staking/source"
-	localstakingsource "github.com/forbole/callisto/v4/modules/staking/source/local"
-	remotestakingsource "github.com/forbole/callisto/v4/modules/staking/source/remote"
-	"github.com/forbole/callisto/v4/utils/simapp"
+	banksource "github.com/forbole/bdjuno/v4/modules/bank/source"
+	localbanksource "github.com/forbole/bdjuno/v4/modules/bank/source/local"
+	remotebanksource "github.com/forbole/bdjuno/v4/modules/bank/source/remote"
+	distrsource "github.com/forbole/bdjuno/v4/modules/distribution/source"
+	localdistrsource "github.com/forbole/bdjuno/v4/modules/distribution/source/local"
+	remotedistrsource "github.com/forbole/bdjuno/v4/modules/distribution/source/remote"
+	govsource "github.com/forbole/bdjuno/v4/modules/gov/source"
+	localgovsource "github.com/forbole/bdjuno/v4/modules/gov/source/local"
+	remotegovsource "github.com/forbole/bdjuno/v4/modules/gov/source/remote"
+	mintsource "github.com/forbole/bdjuno/v4/modules/mint/source"
+	localmintsource "github.com/forbole/bdjuno/v4/modules/mint/source/local"
+	remotemintsource "github.com/forbole/bdjuno/v4/modules/mint/source/remote"
+	slashingsource "github.com/forbole/bdjuno/v4/modules/slashing/source"
+	localslashingsource "github.com/forbole/bdjuno/v4/modules/slashing/source/local"
+	remoteslashingsource "github.com/forbole/bdjuno/v4/modules/slashing/source/remote"
+	stakingsource "github.com/forbole/bdjuno/v4/modules/staking/source"
+	localstakingsource "github.com/forbole/bdjuno/v4/modules/staking/source/local"
+	remotestakingsource "github.com/forbole/bdjuno/v4/modules/staking/source/remote"
+	wasmsource "github.com/forbole/bdjuno/v4/modules/wasm/source"
+
+	// remotewasmsource "github.com/forbole/bdjuno/v4/modules/wasm/source/remote"
+
+	"github.com/forbole/bdjuno/v4/utils/simapp"
 )
 
 type Sources struct {
@@ -48,6 +52,7 @@ type Sources struct {
 	MintSource     mintsource.Source
 	SlashingSource slashingsource.Source
 	StakingSource  stakingsource.Source
+	WasmSource     wasmsource.Source
 }
 
 func BuildSources(nodeCfg nodeconfig.Config, cdc codec.Codec) (*Sources, error) {
@@ -68,19 +73,20 @@ func buildLocalSources(cfg *local.Details, cdc codec.Codec) (*Sources, error) {
 		return nil, err
 	}
 
-	app := simapp.NewSimApp(cdc)
+	xapp := simapp.NewSimApp(cdc)
 
 	sources := &Sources{
-		BankSource:     localbanksource.NewSource(source, banktypes.QueryServer(app.BankKeeper)),
-		DistrSource:    localdistrsource.NewSource(source, distrkeeper.NewQuerier(app.DistrKeeper)),
-		GovSource:      localgovsource.NewSource(source, govkeeper.NewQueryServer(&app.GovKeeper)),
-		MintSource:     localmintsource.NewSource(source, mintkeeper.NewQueryServerImpl(app.MintKeeper)),
-		SlashingSource: localslashingsource.NewSource(source, slashingtypes.QueryServer(app.SlashingKeeper)),
-		StakingSource:  localstakingsource.NewSource(source, stakingkeeper.Querier{Keeper: app.StakingKeeper}),
+		BankSource:     localbanksource.NewSource(source, banktypes.QueryServer(xapp.BankKeeper)),
+		DistrSource:    localdistrsource.NewSource(source, distrkeeper.NewQuerier(xapp.DistrKeeper)),
+		GovSource:      localgovsource.NewSource(source, govkeeper.NewQueryServer(&xapp.GovKeeper)),
+		MintSource:     localmintsource.NewSource(source, mintkeeper.NewQueryServerImpl(xapp.MintKeeper)),
+		SlashingSource: localslashingsource.NewSource(source, slashingtypes.QueryServer(xapp.SlashingKeeper)),
+		StakingSource:  localstakingsource.NewSource(source, stakingkeeper.Querier{Keeper: xapp.StakingKeeper}),
+		//WasmSource:     localwasmsource.NewSource(source, wasmkeeper.Querier(&app.WasmKeeper)),
 	}
 
 	// Mount and initialize the stores
-	err = source.MountKVStores(app, "keys")
+	err = source.MountKVStores(xapp, "keys")
 	if err != nil {
 		return nil, err
 	}

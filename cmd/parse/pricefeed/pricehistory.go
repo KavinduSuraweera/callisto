@@ -7,9 +7,9 @@ import (
 	"github.com/forbole/juno/v6/types/config"
 	"github.com/spf13/cobra"
 
-	"github.com/forbole/callisto/v4/database"
-	"github.com/forbole/callisto/v4/modules/pricefeed"
-	"github.com/forbole/callisto/v4/utils"
+	"github.com/forbole/bdjuno/v4/database"
+	"github.com/forbole/bdjuno/v4/modules/pricefeed"
+	"github.com/forbole/bdjuno/v4/utils"
 )
 
 // priceHistoryCmd returns the Cobra command allowing to store token price history
